@@ -15,6 +15,10 @@ concurrency:
 jobs:
   validate:
     name: CI
+    uses: ./.github/workflows/validate.yml
+
+  test:
+    name: Test
     # The reusable workflow also declares the PR-only coverage comment job.
     permissions:
       actions: read
@@ -24,7 +28,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/master'
-    needs: validate
+    needs: [validate, test]
     runs-on: ubuntu-latest
     permissions:
       pages: write

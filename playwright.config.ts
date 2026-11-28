@@ -4,6 +4,7 @@ const baseURL = "http://127.0.0.1:4173";
 
 export default defineConfig({
   testDir: "./e2e",
+  snapshotPathTemplate: "{testDir}/{testFilePath}-snapshots/{arg}-{projectName}{ext}",
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? "github" : "list",
   updateSnapshots: process.env.CI ? "none" : "missing",

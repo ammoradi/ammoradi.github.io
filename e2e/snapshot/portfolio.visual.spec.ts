@@ -1,13 +1,11 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-async function expectSectionScreenshot(page: Page, section: Locator, name: string) {
-  const clip = await section.evaluate((element) => {
-    const { x, y, width, height } = element.getBoundingClientRect();
-    return { x: x + window.scrollX, y: y + window.scrollY, width, height };
+async function expectFullWidthScreenshot(page: Page, top: number, bottom: number, name: string, scrollTop = 0) {
+  await page.evaluate((top) => window.scrollTo({ top, left: 0, behavior: "instant" }), scrollTop);
+  await expect(page).toHaveScreenshot(name, {
+    fullPage: true,
+    clip: { x: 0, y: top, width: page.viewportSize()!.width, height: bottom - top },
   });
-  // Keep the header at the top of the document while capturing the section below it.
-  await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
-  await expect(page).toHaveScreenshot(name, { fullPage: true, clip });
 }
 
 const stories = [
@@ -17,6 +15,7 @@ const stories = [
 ];
 
 test.use({ reducedMotion: "reduce" });
+test.describe.configure({ mode: "parallel" });
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
@@ -43,10 +42,20 @@ for (const colorScheme of ["light", "dark"] as const) {
         const image = card.getByRole("img", { name: story.image });
         await expect.poll(() => image.evaluate((preview: HTMLImageElement) => preview.naturalWidth)).toBeGreaterThan(0);
         const name = `impact-${story.company.toLowerCase()}-${colorScheme}.png`;
+        const frame = isMobile ? card : page.locator(".hero-impact");
+        const { top, bottom, scrollTop } = await frame.evaluate((element) => {
+          const bounds = element.getBoundingClientRect();
+          return { top: bounds.top + window.scrollY, bottom: bounds.bottom + window.scrollY, scrollTop: window.scrollY };
+        });
+        const frameBounds = isMobile ? await page.locator(".mobile-impact-list").boundingBox() : null;
+        const frameTop = frameBounds ? frameBounds.y + scrollTop : top;
+        const frameBottom = frameBounds ? frameTop + frameBounds.height : bottom;
         if (isMobile) {
-          await expectSectionScreenshot(page, card, name);
+          await expectFullWidthScreenshot(page, index === 0 ? frameTop : top, index === stories.length - 1 ? frameBottom : bottom, name);
         } else {
-          await expect(card).toHaveScreenshot(name);
+          await expect(page).toHaveScreenshot(name, {
+            clip: { x: 0, y: top - scrollTop, width: page.viewportSize()!.width, height: bottom - top },
+          });
         }
       });
     }
@@ -57,7 +66,8 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("Skills matches its screenshot", async ({ page }) => {
       const skills = page.getByRole("region", { name: "The tools & skills behind the outcomes." });
-      await expectSectionScreenshot(page, skills, `skills-${colorScheme}.png`);
+      const bounds = (await skills.boundingBox())!;
+      await expectFullWidthScreenshot(page, bounds.y, bounds.y + bounds.height, `skills-${colorScheme}.png`);
     });
 
     test("open résumé preview matches its screenshot", async ({ page }) => {
@@ -66,13 +76,31 @@ for (const colorScheme of ["light", "dark"] as const) {
       const image = resume.getByRole("img", { name: "Preview of Amir Mohammad Moradi's resume" });
       await expect.poll(() => image.evaluate((preview: HTMLImageElement) => preview.naturalWidth)).toBeGreaterThan(0);
       await page.mouse.move(0, 0);
-      await expectSectionScreenshot(page, resume, `resume-${colorScheme}.png`);
+      // The displayed date comes from the PDF file's checkout timestamp.
+      await page.locator(".resume-updated time").evaluate((time) => { time.textContent = "1 January 2026"; });
+      await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+      const bounds = (await page.getByRole("region", { name: "The story so far." }).boundingBox())!;
+      await expectFullWidthScreenshot(page, bounds.y, bounds.y + bounds.height, `resume-${colorScheme}.png`);
     });
 
     test("Contact matches its screenshot", async ({ page }) => {
       const contact = page.getByRole("region", { name: "Let’s talk on LinkedIn." });
-      await expect(contact).toHaveScreenshot(`contact-${colorScheme}.png`);
+      const bounds = (await contact.boundingBox())!;
+      await expectFullWidthScreenshot(page, bounds.y, bounds.y + bounds.height, `contact-${colorScheme}.png`);
     });
+
+    for (const [previous, next] of [
+      ["impact", "skills"],
+      ["skills", "resume"],
+      ["resume", "contact"],
+    ]) {
+      test(`Gap between ${previous} and ${next} sections matches its screenshot`, async ({ page }) => {
+        const before = (await page.locator(`#${previous === "impact" ? "top" : previous}`).boundingBox())!;
+        const after = (await page.locator(`#${next}`).boundingBox())!;
+        const top = before.y + before.height - 32;
+        await expectFullWidthScreenshot(page, top, after.y + 32, `gap-${previous}-${next}-${colorScheme}.png`, Math.max(0, top - 200));
+      });
+    }
 
     test("Footer matches its screenshot", async ({ page }) => {
       // Keep the copyright year stable across calendar years.

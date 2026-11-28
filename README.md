@@ -23,7 +23,7 @@ Open the local URL printed by Vite.
 | --- | --- |
 | `npm test` | Runs the test suite once. |
 | `npm run test:watch` | Reruns tests as files change. |
-| `npm run test:ui` | Builds and serves the portfolio, then runs the desktop and mobile Playwright smoke tests. |
+| `npm run test:ui` | Builds and serves the portfolio, then runs the desktop and mobile Playwright UI tests. |
 | `npm test -- --coverage` | Runs the suite with coverage and writes the HTML report to `coverage/index.html`. |
 | `npm run knip` | Checks for unused files, exports, and dependencies. |
 | `npm run build` | Type-checks the project and writes the production site to `dist/`. |
@@ -39,7 +39,7 @@ The UI Test check compares screenshots of all three Impact stories, the header, 
 docker run --rm --platform linux/amd64 --ipc=host --mount "type=bind,source=$($PWD.Path),target=/work" --mount type=volume,target=/work/node_modules -w /work mcr.microsoft.com/playwright:v1.64.1-noble sh -c "npm ci && npm run test:ui:all"
 ```
 
-For an intentional visual change, replace `npm run test:ui:all` in the Docker command with `npm run test:ui:all -- portfolio.visual --update-snapshots`. Review and commit the reference images in `e2e/portfolio.visual.spec.ts-snapshots/`. CI compares against those images and uploads traces and screenshot diffs from the ignored `test-results/` directory under **Artifacts** when a test fails.
+For an intentional visual change, replace `npm run test:ui:all` in the Docker command with `npm run test:ui:all -- portfolio.visual --update-snapshots`. Review and commit the reference images in `e2e/snapshot/portfolio.visual.spec.ts-snapshots/`. CI compares against those images and uploads traces and screenshot diffs from the ignored `test-results/` directory under **Artifacts** when a test fails.
 
 ## Update the résumé
 
@@ -53,4 +53,4 @@ Commit the PDF and the regenerated [public/resume-preview.png](public/resume-pre
 
 ## CI/CD
 
-[Test](.github/workflows/ci.yml) groups Unit Test, UI Test, and Unit Test Coverage on pull requests targeting `master`. Coverage comments for fork and Dependabot PRs are posted by the [coverage reporting workflow](.github/workflows/coverage-comment.yml). [CI](.github/workflows/validate.yml) runs Knip and the production build. After a merge, [CD](.github/workflows/deploy.yml) runs the unit tests and build, uploads `dist/` as a Pages artifact, and deploys it to GitHub Pages. To redeploy manually, run the **CD** workflow from the repository’s **Actions** tab and select `master`.
+[CI](.github/workflows/ci.yml) runs Knip, the Test group (Unit Test, UI Test, and Unit Test Coverage), and the production build on pull requests targeting `master`. Coverage comments for fork and Dependabot PRs are posted by the [coverage reporting workflow](.github/workflows/coverage-comment.yml). After a merge, [CD](.github/workflows/deploy.yml) runs the unit tests and build, uploads `dist/` as a Pages artifact, and deploys it to GitHub Pages. To redeploy manually, run the **CD** workflow from the repository’s **Actions** tab and select `master`.

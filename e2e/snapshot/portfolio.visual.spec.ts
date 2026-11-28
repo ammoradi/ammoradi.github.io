@@ -83,6 +83,17 @@ for (const colorScheme of ["light", "dark"] as const) {
       await expectFullWidthScreenshot(page, bounds.y, bounds.y + bounds.height, `resume-${colorScheme}.png`);
     });
 
+    test("Cyrus Cylinder résumé matches its screenshot", async ({ page }) => {
+      const resume = page.getByRole("article", { name: "Resume preview card" });
+      await resume.getByRole("tab", { name: "Cyrus Cylinder" }).click();
+      await expect(resume.getByRole("status")).toBeHidden();
+      await page.mouse.move(0, 0);
+      await page.locator(".resume-updated time").evaluate((time) => { time.textContent = "1 January 2026"; });
+      await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+      const bounds = (await page.getByRole("region", { name: "The story so far." }).boundingBox())!;
+      await expectFullWidthScreenshot(page, bounds.y, bounds.y + bounds.height, `resume-cylinder-${colorScheme}.png`);
+    });
+
     test("Contact matches its screenshot", async ({ page }) => {
       const contact = page.getByRole("region", { name: "Let’s talk on LinkedIn." });
       const bounds = (await contact.boundingBox())!;

@@ -26,6 +26,7 @@
 ## Testing
 
 - Test behavior through accessible roles, names, and user-visible text.
+- Name each UI test file after its top-level describe block, using kebab-case (e.g., `Header navigation` → `header-navigation.spec.ts`).
 - Prefer component-level tests for isolated behavior and a small App integration suite for cross-section behavior.
 - Run `npm test` and `npm run build` after structural changes.
 - Test the UI for UI changes.

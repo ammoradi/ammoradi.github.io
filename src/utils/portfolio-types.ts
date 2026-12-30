@@ -1,5 +1,4 @@
 import type { IconType } from "react-icons";
-import type impactImageWidths from "./impact-image-widths.json";
 
 export type ImpactStory = {
   company: string;
@@ -10,7 +9,8 @@ export type ImpactStory = {
   productLabel?: string;
   galleryFormat?: "landscape" | "square" | "bookapo";
   images?: Array<{
-    name: keyof typeof impactImageWidths;
+    name: string;
+    widths: number[];
     alt: string;
     caption: string;
     presentation?: "portrait" | "landscape";

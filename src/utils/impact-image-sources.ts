@@ -1,4 +1,3 @@
-import widthsByName from "./impact-image-widths.json";
 import type { ImpactStory } from "./portfolio-types";
 
 type ImpactImage = NonNullable<ImpactStory["images"]>[number];
@@ -13,13 +12,12 @@ const sizes = {
 };
 
 export function getImpactImageSources(
-  { name, presentation }: ImpactImage,
+  { name, widths, presentation }: ImpactImage,
   galleryFormat: ImpactStory["galleryFormat"] = "landscape",
 ) {
   const layout = galleryFormat !== "bookapo"
     ? galleryFormat
     : presentation === "portrait" ? "bookapoPortrait" : "bookapoLandscape";
-  const widths = widthsByName[name];
   const url = (width: number) => `/optimized/${name}-${width}.webp`;
 
   return {

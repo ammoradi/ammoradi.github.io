@@ -18,16 +18,19 @@ export const impactStories = {
     images: [
       {
         name: "bluefors-data-viewer",
+        widths: [650, 1300],
         alt: "Bluefors control software data viewer",
         caption: "Live data",
       },
       {
         name: "bluefors-system-control",
+        widths: [650, 1300],
         alt: "Bluefors control software system diagram",
         caption: "System control",
       },
       {
         name: "bluefors-operation-path",
+        widths: [650, 1300],
         alt: "Bluefors control software operation path dialog",
         caption: "Automation",
       },
@@ -49,16 +52,19 @@ export const impactStories = {
     images: [
       {
         name: "alphasense-industry-monitoring",
+        widths: [660, 1320],
         alt: "AlphaSense industry monitoring interface",
         caption: "Industry intelligence",
       },
       {
         name: "alphasense-expert-transcripts",
+        widths: [660, 1320],
         alt: "AlphaSense expert transcript interface",
         caption: "Expert insights",
       },
       {
         name: "alphasense-notebook",
+        widths: [960, 1920],
         alt: "AlphaSense notebook and broker research interface",
         caption: "Research workflow",
       },
@@ -80,12 +86,14 @@ export const impactStories = {
     images: [
       {
         name: "bookapo-mobile-app",
+        widths: [620],
         alt: "Bookapo mobile app on two phones",
         caption: "Mobile experience",
         presentation: "portrait",
       },
       {
         name: "bookapo-web-home",
+        widths: [1722],
         alt: "Bookapo Persian-language website home page",
         caption: "Web experience",
         presentation: "landscape",

@@ -40,3 +40,9 @@
 .divider-line-right {
   border-image-source: linear-gradient(to left, transparent, currentColor calc(50% + 0.8rem));
 }
+
+@media (max-width: 740px) {
+  .divider-line {
+    border-top-width: calc(5px / 3);
+  }
+}

@@ -4,8 +4,10 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run convert-images-to-webp && vite",
-    "build": "npm run convert-images-to-webp && tsc -b && vite build",
+    "predev": "npm run convert-images-to-webp",
+    "dev": "vite",
+    "prebuild": "npm run convert-images-to-webp",
+    "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

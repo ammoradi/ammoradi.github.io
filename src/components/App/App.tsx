@@ -4,6 +4,7 @@ import { usePageScroll } from "../../hooks/use-page-scroll";
 import { useTheme } from "../../hooks/use-theme";
 import { impactStories } from "../../utils/impact-stories";
 import { ContactSection } from "../ContactSection/ContactSection";
+import { Divider } from "../Divider/Divider";
 import { ImpactSection } from "../ImpactSection/ImpactSection";
 import { ResumeSection } from "../ResumeSection/ResumeSection";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
@@ -34,8 +35,11 @@ export default function App() {
           heroRef={heroRef}
           impactNavigationRef={scroll.impactNavigationRef}
         />
+        <Divider />
         <SkillsSection />
+        <Divider />
         <ResumeSection />
+        <Divider />
         <ContactSection />
       </main>
       <SiteFooter />

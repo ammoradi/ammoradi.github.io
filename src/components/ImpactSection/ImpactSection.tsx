@@ -23,6 +23,7 @@ export const ImpactSection = memo(function ImpactSection({ isMobile }: { isMobil
     >
       {isMobile ? (
         <div className="mobile-impact-list">
+          <h1 className="visually-hidden">Amir Mohammad Moradi, Frontend Tech Lead</h1>
           <HeroIdentity />
           {impacts.map((Impact, index) => (
             <article className="impact-focus-card mobile-impact-card" key={Impact.displayName}>

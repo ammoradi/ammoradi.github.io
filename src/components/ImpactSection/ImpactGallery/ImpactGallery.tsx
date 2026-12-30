@@ -36,6 +36,8 @@ export function ImpactGallery({
             aria-label={`Visit ${story.company}: ${image.caption}`}
           >
             <img
+              srcSet={image.srcSet}
+              sizes={image.sizes}
               src={image.src}
               alt={image.alt}
               loading={emphasizeControl ? "eager" : "lazy"}

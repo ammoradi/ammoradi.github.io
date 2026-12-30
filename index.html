@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f0e4" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="preload" as="image" href="/bluefors-data-viewer.png" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/optimized/bluefors-data-viewer-1300.webp"
+      imagesrcset="/optimized/bluefors-data-viewer-650.webp 650w, /optimized/bluefors-data-viewer-1300.webp 1300w"
+      imagesizes="(max-width: 740px) min(85vw - 48px, 398px), clamp(300px, 34.7vw, 514px)"
+      fetchpriority="high"
+    />
     <script>
       ;(() => {
         let saved = null

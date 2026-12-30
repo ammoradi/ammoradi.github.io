@@ -10,6 +10,8 @@ export type ImpactStory = {
   galleryFormat?: "landscape" | "square" | "bookapo";
   images?: Array<{
     src: string;
+    srcSet?: string;
+    sizes?: string;
     alt: string;
     caption: string;
     presentation?: "portrait" | "landscape";

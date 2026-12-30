@@ -1,5 +1,10 @@
 import type { ImpactStory } from "./portfolio-types";
 
+const landscapeSizes =
+  "(max-width: 740px) min(85vw - 48px, 398px), clamp(300px, 34.7vw, 514px)";
+const squareSizes =
+  "(max-width: 740px) min(70.4vw - 39px, 348px), clamp(220px, 25.7vw, 365px)";
+
 export const impactStories = {
   Bluefors: {
     company: "Bluefors",
@@ -17,17 +22,26 @@ export const impactStories = {
     galleryFormat: "landscape",
     images: [
       {
-        src: "/bluefors-data-viewer.png",
+        src: "/optimized/bluefors-data-viewer-1300.webp",
+        srcSet:
+          "/optimized/bluefors-data-viewer-650.webp 650w, /optimized/bluefors-data-viewer-1300.webp 1300w",
+        sizes: landscapeSizes,
         alt: "Bluefors control software data viewer",
         caption: "Live data",
       },
       {
-        src: "/bluefors-system-control.png",
+        src: "/optimized/bluefors-system-control-1300.webp",
+        srcSet:
+          "/optimized/bluefors-system-control-650.webp 650w, /optimized/bluefors-system-control-1300.webp 1300w",
+        sizes: landscapeSizes,
         alt: "Bluefors control software system diagram",
         caption: "System control",
       },
       {
-        src: "/bluefors-operation-path.png",
+        src: "/optimized/bluefors-operation-path-1300.webp",
+        srcSet:
+          "/optimized/bluefors-operation-path-650.webp 650w, /optimized/bluefors-operation-path-1300.webp 1300w",
+        sizes: landscapeSizes,
         alt: "Bluefors control software operation path dialog",
         caption: "Automation",
       },
@@ -48,17 +62,26 @@ export const impactStories = {
     galleryFormat: "square",
     images: [
       {
-        src: "/alphasense-industry-monitoring.png",
+        src: "/optimized/alphasense-industry-monitoring-1320.webp",
+        srcSet:
+          "/optimized/alphasense-industry-monitoring-660.webp 660w, /optimized/alphasense-industry-monitoring-1320.webp 1320w",
+        sizes: squareSizes,
         alt: "AlphaSense industry monitoring interface",
         caption: "Industry intelligence",
       },
       {
-        src: "/alphasense-expert-transcripts.png",
+        src: "/optimized/alphasense-expert-transcripts-1320.webp",
+        srcSet:
+          "/optimized/alphasense-expert-transcripts-660.webp 660w, /optimized/alphasense-expert-transcripts-1320.webp 1320w",
+        sizes: squareSizes,
         alt: "AlphaSense expert transcript interface",
         caption: "Expert insights",
       },
       {
-        src: "/alphasense-notebook.png",
+        src: "/optimized/alphasense-notebook-1920.webp",
+        srcSet:
+          "/optimized/alphasense-notebook-960.webp 960w, /optimized/alphasense-notebook-1920.webp 1920w",
+        sizes: squareSizes,
         alt: "AlphaSense notebook and broker research interface",
         caption: "Research workflow",
       },
@@ -79,13 +102,13 @@ export const impactStories = {
     galleryFormat: "bookapo",
     images: [
       {
-        src: "/bookapo-mobile-app.png",
+        src: "/optimized/bookapo-mobile-app-620.webp",
         alt: "Bookapo mobile app on two phones",
         caption: "Mobile experience",
         presentation: "portrait",
       },
       {
-        src: "/bookapo-web-home.png",
+        src: "/optimized/bookapo-web-home-1722.webp",
         alt: "Bookapo Persian-language website home page",
         caption: "Web experience",
         presentation: "landscape",

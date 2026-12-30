@@ -1,0 +1,48 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: calc(var(--section-margin) + 2rem + var(--section-side-margin));
+  padding-top: 1px;
+  color: var(--secondary);
+}
+
+/* The hero already includes its bottom frame margin. */
+.hero + .divider {
+  margin-top: calc(-1 * var(--section-side-margin));
+}
+
+.divider-image {
+  width: 2rem;
+  /* Keep the SVG edges on whole pixels. Its height still sets the lotus size. */
+  width: calc(2rem + mod(100% - 2rem, 2px));
+  height: 2rem;
+}
+
+@media (min-width: 741px) and (resolution < 2dppx) {
+  /* Rasterize thin curves at double size, then composite at the original 2rem. */
+  .divider-image {
+    width: 4rem;
+    width: calc(4rem + mod(100% - 2rem, 2px));
+    height: 4rem;
+    margin: -1rem;
+    transform: scale(0.5);
+    will-change: transform;
+  }
+}
+
+.divider-line {
+  flex: 1;
+  border-top: 2px solid;
+  border-image: linear-gradient(to right, transparent, currentColor calc(50% + 0.8rem)) 1;
+}
+
+.divider-line-right {
+  border-image-source: linear-gradient(to left, transparent, currentColor calc(50% + 0.8rem));
+}
+
+@media (max-width: 740px) {
+  .divider-line {
+    border-top-width: calc(5px / 3);
+  }
+}

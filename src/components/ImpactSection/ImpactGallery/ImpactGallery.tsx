@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { Pause, Play } from "lucide-react";
 import { useImpactAutoplay, usePlaybackHint } from "../../../hooks/use-impact";
 import { getInitialGalleryPlayback } from "../../../utils/initial-preferences";
-import { getImpactImageSources } from "../../../utils/impact-image-sources";
 import type { ImpactStory } from "../../../utils/portfolio-types";
 
 type ImpactGalleryProps = {
@@ -24,39 +23,35 @@ export function ImpactGallery({
 
   const images = useMemo(
     () =>
-      story.images?.map((image, index) => {
-        const { src, srcSet, sizes } = getImpactImageSources(image, story.galleryFormat);
-
-        return (
-          <figure
-            className={`impact-image-card${image.presentation ? ` impact-image-card--${image.presentation}` : ""}${index === activeImage ? " is-active" : ""}`}
-            key={image.name}
+      story.images?.map((image, index) => (
+        <figure
+          className={`impact-image-card${image.presentation ? ` impact-image-card--${image.presentation}` : ""}${index === activeImage ? " is-active" : ""}`}
+          key={image.src}
+        >
+          <a
+            className="impact-image-link"
+            href={story.productUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Visit ${story.company}: ${image.caption}`}
           >
-            <a
-              className="impact-image-link"
-              href={story.productUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Visit ${story.company}: ${image.caption}`}
-            >
-              <img
-                src={src}
-                srcSet={srcSet}
-                sizes={sizes}
-                alt={image.alt}
-                loading={emphasizeControl ? "eager" : "lazy"}
-                fetchPriority={emphasizeControl && index === 0 ? "high" : undefined}
-              />
-              <figcaption>
-                <small>
-                  © {story.company} / Product imagery: {story.company}
-                </small>
-                <span>{image.caption}</span>
-              </figcaption>
-            </a>
-          </figure>
-        );
-      }),
+            <img
+              srcSet={image.srcSet}
+              sizes={image.sizes}
+              src={image.src}
+              alt={image.alt}
+              loading={emphasizeControl ? "eager" : "lazy"}
+              fetchPriority={emphasizeControl && index === 0 ? "high" : undefined}
+            />
+            <figcaption>
+              <small>
+                © {story.company} / Product imagery: {story.company}
+              </small>
+              <span>{image.caption}</span>
+            </figcaption>
+          </a>
+        </figure>
+      )),
     [story, activeImage, emphasizeControl],
   );
 

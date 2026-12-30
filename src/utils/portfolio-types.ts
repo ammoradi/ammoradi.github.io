@@ -9,8 +9,9 @@ export type ImpactStory = {
   productLabel?: string;
   galleryFormat?: "landscape" | "square" | "bookapo";
   images?: Array<{
-    name: string;
-    widths: number[];
+    src: string;
+    srcSet?: string;
+    sizes?: string;
     alt: string;
     caption: string;
     presentation?: "portrait" | "landscape";

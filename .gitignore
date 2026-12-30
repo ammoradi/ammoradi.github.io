@@ -5,3 +5,4 @@ dist/
 .vite/
 *.local
 *.log
+/public/optimized/

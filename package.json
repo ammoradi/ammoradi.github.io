@@ -11,7 +11,10 @@
     "test:watch": "vitest",
     "knip": "knip --treat-config-hints-as-errors --treat-tag-hints-as-errors",
     "test:ui": "playwright test e2e/ui",
-    "test:ui:all": "playwright test"
+    "test:ui:all": "playwright test",
+    "images": "node scripts/generate-images.js",
+    "predev": "npm run images",
+    "prebuild": "npm run images"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
@@ -29,6 +32,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^30.0.1",
     "knip": "^6.47.0",
+    "sharp": "^0.35.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vitest": "^4.1.12"

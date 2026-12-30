@@ -200,9 +200,6 @@
     padding-top: 1.25rem;
     border-top: 0;
   }
-  .mobile-impact-card .impact-card-topline > span {
-    display: none;
-  }
   .mobile-impact-card:last-child {
     padding-bottom: 3rem;
   }

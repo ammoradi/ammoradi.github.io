@@ -30,8 +30,6 @@
   --pattern-opacity: 0.65;
   --pattern-blend: multiply;
   --pattern-filter: none;
-  --contact-bg: var(--page-bg);
-  --paper: var(--page-bg);
   --muted: var(--page-muted);
   --line: var(--page-line);
 }
@@ -52,7 +50,6 @@
   --impact-link: var(--secondary);
   --scroll-track: #183d40;
   --scroll-thumb: #d9b778;
-  --contact-bg: var(--page-bg);
   --pattern-opacity: 0.45;
   --pattern-blend: screen;
   --pattern-filter: invert(1);

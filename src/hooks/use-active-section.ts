@@ -21,7 +21,7 @@ function updateActiveSection() {
 }
 
 // Measure the page once per scroll, even though each link subscribes separately.
-function subscribe(notify: () => void) {
+export function subscribeToActiveSection(notify: () => void) {
   if (listeners.size === 0) {
     updateActiveSection();
     window.addEventListener("scroll", updateActiveSection, { passive: true });
@@ -37,6 +37,10 @@ function subscribe(notify: () => void) {
   };
 }
 
+export function getActiveSection() {
+  return activeSection;
+}
+
 export function useIsActiveSection(id: SectionId) {
-  return useSyncExternalStore(subscribe, () => activeSection === id);
+  return useSyncExternalStore(subscribeToActiveSection, () => activeSection === id);
 }

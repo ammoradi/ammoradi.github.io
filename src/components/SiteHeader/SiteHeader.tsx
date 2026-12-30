@@ -25,7 +25,12 @@ export const SiteHeader = memo(function SiteHeader({
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Amir Mohammad Moradi, home">
         <span className="brand-avatar" aria-hidden="true">
-          <img src="/portrait.png" alt="" />
+          {/* Exact halvings of the original keep the browser's downscaling as sharp as before. */}
+          <img
+            srcSet="/optimized/portrait-140.webp 1x, /optimized/portrait-280.webp 2x"
+            src="/optimized/portrait-280.webp"
+            alt=""
+          />
         </span>
         <span className="brand-name">Amir Mohammad Moradi</span>
       </a>

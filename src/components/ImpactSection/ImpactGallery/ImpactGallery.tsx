@@ -26,9 +26,6 @@ export function ImpactGallery({
     () =>
       story.images?.map((image, index) => {
         const { src, srcSet, sizes } = getImpactImageSources(image, story.galleryFormat);
-        // The first story is visible on load. Download its front image before the ones behind it.
-        let fetchPriority: "high" | "low" | undefined;
-        if (emphasizeControl) fetchPriority = index === 0 ? "high" : "low";
 
         return (
           <figure
@@ -48,7 +45,7 @@ export function ImpactGallery({
                 sizes={sizes}
                 alt={image.alt}
                 loading={emphasizeControl ? "eager" : "lazy"}
-                fetchPriority={fetchPriority}
+                fetchPriority={emphasizeControl && index === 0 ? "high" : undefined}
               />
               <figcaption>
                 <small>

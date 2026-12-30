@@ -1,10 +1,10 @@
 {
-  "bluefors-data-viewer": [400, 560, 800, 1040, 1300],
-  "bluefors-system-control": [400, 560, 800, 1040, 1300],
-  "bluefors-operation-path": [400, 560, 800, 1040, 1300],
-  "alphasense-industry-monitoring": [380, 480, 720, 1050],
-  "alphasense-expert-transcripts": [380, 480, 720, 1050],
-  "alphasense-notebook": [380, 480, 720, 1050],
-  "bookapo-mobile-app": [240, 320, 480, 620],
-  "bookapo-web-home": [440, 640, 900, 1280, 1722]
+  "bluefors-data-viewer": [720, 1040, 1300],
+  "bluefors-system-control": [720, 1040, 1300],
+  "bluefors-operation-path": [720, 1040, 1300],
+  "alphasense-industry-monitoring": [560, 800, 1050, 1320],
+  "alphasense-expert-transcripts": [560, 800, 1050, 1320],
+  "alphasense-notebook": [560, 800, 1050, 1320],
+  "bookapo-mobile-app": [480, 620],
+  "bookapo-web-home": [720, 1000, 1280, 1722]
 }

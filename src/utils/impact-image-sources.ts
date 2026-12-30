@@ -23,7 +23,7 @@ export function getImpactImageSources(
   const url = (width: number) => `/optimized/${name}-${width}.webp`;
 
   return {
-    src: url(widths[1]),
+    src: url(widths[0]),
     srcSet: widths.map((width) => `${url(width)} ${width}w`).join(", "),
     sizes: sizes[layout],
   };

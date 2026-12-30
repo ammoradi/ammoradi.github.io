@@ -1,0 +1,10 @@
+{
+  "bluefors-data-viewer": [400, 560, 800, 1040, 1300],
+  "bluefors-system-control": [400, 560, 800, 1040, 1300],
+  "bluefors-operation-path": [400, 560, 800, 1040, 1300],
+  "alphasense-industry-monitoring": [380, 480, 720, 1050],
+  "alphasense-expert-transcripts": [380, 480, 720, 1050],
+  "alphasense-notebook": [380, 480, 720, 1050],
+  "bookapo-mobile-app": [240, 320, 480, 620],
+  "bookapo-web-home": [440, 640, 900, 1280, 1722]
+}

@@ -17,17 +17,17 @@ export const impactStories = {
     galleryFormat: "landscape",
     images: [
       {
-        src: "/bluefors-data-viewer.png",
+        name: "bluefors-data-viewer",
         alt: "Bluefors control software data viewer",
         caption: "Live data",
       },
       {
-        src: "/bluefors-system-control.png",
+        name: "bluefors-system-control",
         alt: "Bluefors control software system diagram",
         caption: "System control",
       },
       {
-        src: "/bluefors-operation-path.png",
+        name: "bluefors-operation-path",
         alt: "Bluefors control software operation path dialog",
         caption: "Automation",
       },
@@ -48,17 +48,17 @@ export const impactStories = {
     galleryFormat: "square",
     images: [
       {
-        src: "/alphasense-industry-monitoring.png",
+        name: "alphasense-industry-monitoring",
         alt: "AlphaSense industry monitoring interface",
         caption: "Industry intelligence",
       },
       {
-        src: "/alphasense-expert-transcripts.png",
+        name: "alphasense-expert-transcripts",
         alt: "AlphaSense expert transcript interface",
         caption: "Expert insights",
       },
       {
-        src: "/alphasense-notebook.png",
+        name: "alphasense-notebook",
         alt: "AlphaSense notebook and broker research interface",
         caption: "Research workflow",
       },
@@ -79,13 +79,13 @@ export const impactStories = {
     galleryFormat: "bookapo",
     images: [
       {
-        src: "/bookapo-mobile-app.png",
+        name: "bookapo-mobile-app",
         alt: "Bookapo mobile app on two phones",
         caption: "Mobile experience",
         presentation: "portrait",
       },
       {
-        src: "/bookapo-web-home.png",
+        name: "bookapo-web-home",
         alt: "Bookapo Persian-language website home page",
         caption: "Web experience",
         presentation: "landscape",

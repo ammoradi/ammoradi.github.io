@@ -43,6 +43,10 @@ python3 scripts/render-resume-preview.py
 
 Commit the PDF and the regenerated [public/resume-preview.png](public/resume-preview.png) together.
 
+## Update Impact screenshots
+
+Replace the original PNG in `public/`. The build generates WebP versions in `public/optimized/` and never changes the originals. Set the generated widths in [src/utils/impact-image-widths.json](src/utils/impact-image-widths.json). If you change the first Bluefors screenshot or its widths, update the preload in `index.html` too; a unit test checks that they match.
+
 ## CI/CD
 
 [CI](.github/workflows/ci.yml) runs Knip, the Test group (Unit Test, E2E Test, and Unit Test Coverage), and the production build on pull requests targeting `master`. Coverage comments for fork and Dependabot PRs are posted by the [coverage reporting workflow](.github/workflows/coverage-comment.yml). After a merge, [CD](.github/workflows/deploy.yml) runs the unit tests and build, uploads `dist/` as a Pages artifact, and deploys it to GitHub Pages. To redeploy manually, run the **CD** workflow from the repository’s **Actions** tab and select `master`.

@@ -1,8 +1,9 @@
+import { memo } from "react";
 import { ExternalLink } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { SectionHeading } from "../SectionHeading/SectionHeading";
 
-export function ContactSection() {
+export const ContactSection = memo(function ContactSection() {
   return (
     <section
       className="contact section"
@@ -29,4 +30,6 @@ export function ContactSection() {
       </div>
     </section>
   );
-}
+});
+
+ContactSection.displayName = "ContactSection";

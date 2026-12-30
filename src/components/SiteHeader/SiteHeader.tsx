@@ -1,25 +1,23 @@
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
-import { navigationLinks } from "../../utils/navigation-links";
-import type { SectionId, ThemePreference } from "../../utils/portfolio-types";
+import { usePageProgress } from "../../hooks/use-page-progress";
+import { NavigationLinks } from "../NavigationLinks/NavigationLinks";
+import type { ThemePreference } from "../../utils/portfolio-types";
 import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 
 type Props = {
   isMobile: boolean;
-  activeSection: SectionId;
   themePreference: ThemePreference;
   onChangeTheme: (preference: ThemePreference) => void;
-  pageProgressRef: RefObject<HTMLSpanElement | null>;
 };
 
-export function SiteHeader({
+export const SiteHeader = memo(function SiteHeader({
   isMobile,
-  activeSection,
   themePreference,
   onChangeTheme,
-  pageProgressRef,
 }: Props) {
+  const pageProgressRef = usePageProgress();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
@@ -36,16 +34,6 @@ export function SiteHeader({
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [menuOpen]);
-  const links = navigationLinks.map((link) => (
-    <a
-      href={`#${link.id}`}
-      aria-current={activeSection === link.id ? "location" : undefined}
-      onClick={isMobile ? () => setMenuOpen(false) : undefined}
-      key={link.id}
-    >
-      {link.label}
-    </a>
-  ));
 
   return (
     <header className="site-header">
@@ -85,7 +73,9 @@ export function SiteHeader({
           </div>
           {menuOpen && (
             <div className="mobile-menu" id="mobile-menu" ref={menuRef}>
-              <nav aria-label="Primary navigation">{links}</nav>
+              <nav aria-label="Primary navigation">
+                <NavigationLinks onNavigate={() => setMenuOpen(false)} />
+              </nav>
               <div
                 className="mobile-menu-actions"
                 aria-label="Social links and appearance"
@@ -106,7 +96,7 @@ export function SiteHeader({
       ) : (
         <>
           <nav className="site-nav" aria-label="Primary navigation">
-            {links}
+            <NavigationLinks />
           </nav>
           <div className="header-links" aria-label="Header controls">
             <a
@@ -136,4 +126,6 @@ export function SiteHeader({
       </div>
     </header>
   );
-}
+});
+
+SiteHeader.displayName = "SiteHeader";

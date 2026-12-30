@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getInitialThemePreference, getSystemTheme } from "../utils/initial-preferences";
 import type { ThemePreference } from "../utils/portfolio-types";
 
@@ -25,13 +25,13 @@ export function useTheme() {
     return () => systemTheme.removeEventListener("change", followSystemTheme);
   }, []);
 
-  const changeTheme = (preference: ThemePreference) => {
+  const changeTheme = useCallback((preference: ThemePreference) => {
     try {
       if (preference === "system") window.localStorage.removeItem("portfolio-theme");
       else window.localStorage.setItem("portfolio-theme", preference);
     } catch {}
     setThemePreference(preference);
-  };
+  }, []);
 
   return { themePreference, changeTheme };
 }

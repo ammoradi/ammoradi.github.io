@@ -1,7 +1,7 @@
 import type { ImpactStory } from "./portfolio-types";
 
-export const impactStories: ImpactStory[] = [
-  {
+export const impactStories = {
+  Bluefors: {
     company: "Bluefors",
     kicker: "Leadership & reliability",
     title: "Interfaces built to stay on forever.",
@@ -33,7 +33,7 @@ export const impactStories: ImpactStory[] = [
       },
     ],
   },
-  {
+  AlphaSense: {
     company: "AlphaSense",
     kicker: "Architecture at scale",
     title: "A decade of code, made micro-frontends.",
@@ -64,7 +64,7 @@ export const impactStories: ImpactStory[] = [
       },
     ],
   },
-  {
+  Bookapo: {
     company: "Bookapo",
     kicker: "Product & engineering",
     title: "A platform scaled 100×.",
@@ -92,4 +92,4 @@ export const impactStories: ImpactStory[] = [
       },
     ],
   },
-];
+} satisfies Record<string, ImpactStory>;

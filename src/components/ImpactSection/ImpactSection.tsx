@@ -1,27 +1,24 @@
 import { ChevronDown } from "lucide-react";
-import type { RefObject } from "react";
-import { impactStories } from "../../utils/impact-stories";
-import { HeroIdentity } from "../HeroIdentity/HeroIdentity";
-import { ImpactCard } from "../ImpactCard/ImpactCard";
+import { memo, useRef } from "react";
+import { AlphaSenseImpact } from "./AlphaSenseImpact/AlphaSenseImpact";
+import { BlueforsImpact } from "./BlueforsImpact/BlueforsImpact";
+import { BookapoImpact } from "./BookapoImpact/BookapoImpact";
+import { HeroIdentity } from "./HeroIdentity/HeroIdentity";
+import { ImpactProvider } from "./ImpactProvider/ImpactProvider";
+import { ImpactSlide } from "./ImpactSlide/ImpactSlide";
 
-type Props = {
-  isMobile: boolean;
-  activeImpact: number;
-  heroRef: RefObject<HTMLElement | null>;
-  impactNavigationRef: RefObject<number>;
-};
+const impacts = [BlueforsImpact, AlphaSenseImpact, BookapoImpact];
+const impactCount = impacts.length;
 
-export function ImpactSection({
-  isMobile,
-  activeImpact,
-  heroRef,
-  impactNavigationRef,
-}: Props) {
+export const ImpactSection = memo(function ImpactSection({ isMobile }: { isMobile: boolean }) {
+  const heroRef = useRef<HTMLElement>(null);
+  const impactNavigationRef = useRef(0);
+
   const advance = () => {
     const hero = heroRef.current;
     if (!hero) return;
     const current = impactNavigationRef.current;
-    if (current >= impactStories.length - 1)
+    if (current >= impactCount - 1)
       return document
         .getElementById("skills")
         ?.scrollIntoView({ behavior: "smooth" });
@@ -29,7 +26,7 @@ export function ImpactSection({
     const next = current + 1;
     impactNavigationRef.current = next;
     window.scrollTo({
-      top: hero.offsetTop + range * ((next + 0.05) / impactStories.length),
+      top: hero.offsetTop + range * ((next + 0.05) / impactCount),
       behavior: "smooth",
     });
   };
@@ -44,13 +41,10 @@ export function ImpactSection({
       {isMobile ? (
         <div className="mobile-impact-list">
           <HeroIdentity />
-          {impactStories.map((story, index) => (
-            <ImpactCard
-              story={story}
-              index={index}
-              mobile
-              key={story.company}
-            />
+          {impacts.map((Impact, index) => (
+            <article className="impact-focus-card mobile-impact-card" key={Impact.displayName}>
+              <Impact index={index} count={impactCount} mobile />
+            </article>
           ))}
         </div>
       ) : (
@@ -61,14 +55,17 @@ export function ImpactSection({
         >
           <HeroIdentity />
           <div className="impact-stage" aria-live="polite">
-            {impactStories.map((story, index) => (
-              <ImpactCard
-                story={story}
-                index={index}
-                active={index === activeImpact}
-                key={story.company}
-              />
-            ))}
+            <ImpactProvider
+              heroRef={heroRef}
+              navigationRef={impactNavigationRef}
+              count={impactCount}
+            >
+              {impacts.map((Impact, index) => (
+                <ImpactSlide key={Impact.displayName} index={index}>
+                  <Impact index={index} count={impactCount} />
+                </ImpactSlide>
+              ))}
+            </ImpactProvider>
           </div>
           <button
             className="scroll-cue"
@@ -83,4 +80,6 @@ export function ImpactSection({
       )}
     </section>
   );
-}
+});
+
+ImpactSection.displayName = "ImpactSection";

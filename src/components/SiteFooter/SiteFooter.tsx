@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { Heart } from "lucide-react";
 
-export function SiteFooter() {
+export const SiteFooter = memo(function SiteFooter() {
   return (
     <footer>
       <p>© {new Date().getFullYear()} Amir Mohammad Moradi</p>
@@ -10,4 +11,6 @@ export function SiteFooter() {
       <a href="#top">Back to top ↑</a>
     </footer>
   );
-}
+});
+
+SiteFooter.displayName = "SiteFooter";

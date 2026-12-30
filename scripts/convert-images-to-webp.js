@@ -1,7 +1,7 @@
 import { mkdir, readFile, rm } from 'node:fs/promises'
 import sharp from 'sharp'
 
-// Originals in public/ are read-only inputs. Generated files go to public/optimized/.
+// Originals in public/ are read-only inputs. Converted files go to public/optimized/.
 const impactWidths = JSON.parse(await readFile('src/utils/impact-image-widths.json', 'utf8'))
 
 const images = [

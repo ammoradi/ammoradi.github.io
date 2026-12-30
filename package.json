@@ -4,17 +4,15 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run convert-images-to-webp && vite",
+    "build": "npm run convert-images-to-webp && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "knip": "knip --treat-config-hints-as-errors --treat-tag-hints-as-errors",
     "test:ui": "playwright test e2e/ui",
     "test:ui:all": "playwright test",
-    "images": "node scripts/generate-images.js",
-    "predev": "npm run images",
-    "prebuild": "npm run images"
+    "convert-images-to-webp": "node scripts/convert-images-to-webp.js"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",

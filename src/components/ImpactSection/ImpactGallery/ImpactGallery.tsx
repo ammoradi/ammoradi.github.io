@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Pause, Play } from "lucide-react";
-import { useImpactAutoplay } from "../../../hooks/use-impact";
+import { useImpactAutoplay, usePlaybackHint } from "../../../hooks/use-impact";
 import { getInitialGalleryPlayback } from "../../../utils/initial-preferences";
 import type { ImpactStory } from "../../../utils/portfolio-types";
 
@@ -18,14 +18,8 @@ export function ImpactGallery({
 }: ImpactGalleryProps) {
   const emphasizeControl = index === 0;
   const [playing, setPlaying] = useState(getInitialGalleryPlayback);
-  const [hintVisible, setHintVisible] = useState(emphasizeControl);
+  const hintVisible = usePlaybackHint(emphasizeControl);
   const { activeImage, setHovered } = useImpactAutoplay(index, story.images?.length ?? 0, playing);
-
-  useEffect(() => {
-    if (!emphasizeControl) return;
-    const timeout = window.setTimeout(() => setHintVisible(false), 8000);
-    return () => window.clearTimeout(timeout);
-  }, [emphasizeControl]);
 
   const images = useMemo(
     () =>

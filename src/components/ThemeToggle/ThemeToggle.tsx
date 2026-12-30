@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 import { Check, ChevronDown, Monitor, Moon, Sun } from "lucide-react";
+import { useThemeMenu } from "../../hooks/use-theme-menu";
 import type { ThemePreference } from "../../utils/portfolio-types";
 import "./theme-toggle.css";
 
@@ -16,42 +17,15 @@ type ThemeToggleProps = {
 };
 
 export function ThemeToggle({ preference, onChange, compact = false }: ThemeToggleProps) {
-  const [open, setOpen] = useState(false);
-  const picker = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const openAtPointerDown = useRef<boolean | null>(null);
+  const { open, setOpen, pickerRef, triggerRef, startTriggerPress, toggleFromTrigger } = useThemeMenu();
   const menuId = useId();
   const selected = themes.find((theme) => theme.value === preference)!;
   const Icon = selected.icon;
 
-  useEffect(() => {
-    const clearOutsidePress = (event: PointerEvent) => {
-      if (event.type === "pointercancel" || !trigger.current?.contains(event.target as Node)) {
-        openAtPointerDown.current = null;
-      }
-    };
-    document.addEventListener("pointerup", clearOutsidePress);
-    document.addEventListener("pointercancel", clearOutsidePress);
-    return () => {
-      document.removeEventListener("pointerup", clearOutsidePress);
-      document.removeEventListener("pointercancel", clearOutsidePress);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    picker.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
-    const dismiss = (event: PointerEvent) => {
-      if (event.target instanceof Node && !picker.current?.contains(event.target)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [open]);
-
   return (
     <div
       className={compact ? "header-theme theme-picker" : "theme-picker"}
-      ref={picker}
+      ref={pickerRef}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
@@ -59,24 +33,20 @@ export function ThemeToggle({ preference, onChange, compact = false }: ThemeTogg
         if (event.key === "Escape" && open) {
           event.preventDefault();
           setOpen(false);
-          trigger.current?.focus();
+          triggerRef.current?.focus();
         }
       }}
     >
       <button
         className="theme-toggle"
         type="button"
-        ref={trigger}
+        ref={triggerRef}
         aria-label={`Color theme: ${selected.label}`}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        onPointerDown={(event) => { if (event.button === 0) openAtPointerDown.current = open; }}
-        onClick={(event) => {
-          const previous = event.detail === 0 ? null : openAtPointerDown.current;
-          openAtPointerDown.current = null;
-          setOpen((wasOpen) => !(previous ?? wasOpen));
-        }}
+        onPointerDown={startTriggerPress}
+        onClick={toggleFromTrigger}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             event.preventDefault();
@@ -115,7 +85,7 @@ export function ThemeToggle({ preference, onChange, compact = false }: ThemeTogg
               onClick={() => {
                 onChange(value);
                 setOpen(false);
-                trigger.current?.focus();
+                triggerRef.current?.focus();
               }}
             >
               <OptionIcon size={17} aria-hidden="true" />

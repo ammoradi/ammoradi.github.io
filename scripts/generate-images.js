@@ -5,19 +5,17 @@ import sharp from 'sharp'
 const impactWidths = JSON.parse(await readFile('src/utils/impact-image-widths.json', 'utf8'))
 
 const images = [
-  ...Object.entries(impactWidths).map(([name, widths]) => ({
-    name: `${name}.png`,
-    widths,
-    options: { lossless: true, exact: true, effort: 6 },
-  })),
+  ...Object.entries(impactWidths).map(([name, widths]) => ({ name: `${name}.png`, widths })),
 ]
 
+// Lossless unless an image explicitly opts out.
+const lossless = { lossless: true, exact: true, effort: 6 }
 const outputDirectory = 'public/optimized'
 await rm(outputDirectory, { recursive: true, force: true })
 await mkdir(outputDirectory, { recursive: true })
 
 await Promise.all(
-  images.flatMap(({ name, widths, options = { quality: 80 } }) =>
+  images.flatMap(({ name, widths, options = lossless }) =>
     widths.map(async (width) => {
       const original = await sharp(`public/${name}`).metadata()
       // Round down: a taller file would shrink to fit its slot and shift the image sideways.

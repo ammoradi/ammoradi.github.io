@@ -67,7 +67,7 @@ describe("portfolio", () => {
     const alphaSenseImages = screen.getAllByRole("img", { name: /AlphaSense/i });
     expect(alphaSenseImages).toHaveLength(3);
     fireEvent.click(
-      screen.getByRole("button", { name: "Pause auto-play" }),
+      screen.getByRole("button", { name: "Pause auto-play of screenshots" }),
     );
     expect(
       screen.getAllByText("© AlphaSense / Product imagery: AlphaSense"),
@@ -109,7 +109,7 @@ describe("portfolio", () => {
       alphaSenseImages[0],
     );
     expect(
-      screen.getByRole("button", { name: "Start auto-play" }),
+      screen.getByRole("button", { name: "Start auto-play of screenshots" }),
     ).toBeInTheDocument();
   });
 
@@ -293,18 +293,18 @@ describe("portfolio", () => {
     render(<App />);
 
     const pause = screen.getByRole("button", {
-      name: "Pause auto-play",
+      name: "Pause auto-play of screenshots",
     });
     expect(pause).not.toHaveAttribute("aria-pressed");
     fireEvent.click(pause);
     const play = screen.getByRole("button", {
-      name: "Start auto-play",
+      name: "Start auto-play of screenshots",
     });
     expect(play).not.toHaveAttribute("aria-pressed");
     fireEvent.click(play);
     expect(
       screen.getByRole("button", {
-        name: "Pause auto-play",
+        name: "Pause auto-play of screenshots",
       }),
     ).toBeInTheDocument();
   });

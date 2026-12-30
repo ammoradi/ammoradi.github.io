@@ -38,7 +38,7 @@ for (const colorScheme of ["light", "dark"] as const) {
           has: page.getByRole("heading", { name: story.heading }),
         });
         await card.scrollIntoViewIfNeeded();
-        await expect(card.getByRole("button", { name: "Start auto-play" })).toBeVisible();
+        await expect(card.getByRole("button", { name: "Start auto-play of screenshots" })).toBeVisible();
         const image = card.getByRole("img", { name: story.image });
         await expect.poll(() => image.evaluate((preview: HTMLImageElement) => preview.naturalWidth)).toBeGreaterThan(0);
         const name = `impact-${story.company.toLowerCase()}-${colorScheme}.png`;

@@ -17,17 +17,17 @@ export const impactStories = {
     galleryFormat: "landscape",
     images: [
       {
-        name: "bluefors-data-viewer",
+        src: "/optimized/bluefors-data-viewer-1300.webp",
         alt: "Bluefors control software data viewer",
         caption: "Live data",
       },
       {
-        name: "bluefors-system-control",
+        src: "/optimized/bluefors-system-control-1300.webp",
         alt: "Bluefors control software system diagram",
         caption: "System control",
       },
       {
-        name: "bluefors-operation-path",
+        src: "/optimized/bluefors-operation-path-1300.webp",
         alt: "Bluefors control software operation path dialog",
         caption: "Automation",
       },
@@ -48,17 +48,17 @@ export const impactStories = {
     galleryFormat: "square",
     images: [
       {
-        name: "alphasense-industry-monitoring",
+        src: "/optimized/alphasense-industry-monitoring-1320.webp",
         alt: "AlphaSense industry monitoring interface",
         caption: "Industry intelligence",
       },
       {
-        name: "alphasense-expert-transcripts",
+        src: "/optimized/alphasense-expert-transcripts-1320.webp",
         alt: "AlphaSense expert transcript interface",
         caption: "Expert insights",
       },
       {
-        name: "alphasense-notebook",
+        src: "/optimized/alphasense-notebook-1920.webp",
         alt: "AlphaSense notebook and broker research interface",
         caption: "Research workflow",
       },
@@ -79,13 +79,13 @@ export const impactStories = {
     galleryFormat: "bookapo",
     images: [
       {
-        name: "bookapo-mobile-app",
+        src: "/optimized/bookapo-mobile-app-620.webp",
         alt: "Bookapo mobile app on two phones",
         caption: "Mobile experience",
         presentation: "portrait",
       },
       {
-        name: "bookapo-web-home",
+        src: "/optimized/bookapo-web-home-1722.webp",
         alt: "Bookapo Persian-language website home page",
         caption: "Web experience",
         presentation: "landscape",

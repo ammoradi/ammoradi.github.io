@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { Pause, Play } from "lucide-react";
 import { useImpactAutoplay, usePlaybackHint } from "../../../hooks/use-impact";
 import { getInitialGalleryPlayback } from "../../../utils/initial-preferences";
-import { getImpactImageSources } from "../../../utils/impact-image-sources";
 import type { ImpactStory } from "../../../utils/portfolio-types";
 
 type ImpactGalleryProps = {
@@ -27,7 +26,7 @@ export function ImpactGallery({
       story.images?.map((image, index) => (
         <figure
           className={`impact-image-card${image.presentation ? ` impact-image-card--${image.presentation}` : ""}${index === activeImage ? " is-active" : ""}`}
-          key={image.name}
+          key={image.src}
         >
           <a
             className="impact-image-link"
@@ -37,10 +36,10 @@ export function ImpactGallery({
             aria-label={`Visit ${story.company}: ${image.caption}`}
           >
             <img
-              {...getImpactImageSources(image, story.galleryFormat)}
+              src={image.src}
               alt={image.alt}
               loading={emphasizeControl ? "eager" : "lazy"}
-              fetchPriority={emphasizeControl && index === 0 ? "high" : undefined}
+              fetchPriority={emphasizeControl ? (index === 0 ? "high" : "low") : undefined}
             />
             <figcaption>
               <small>

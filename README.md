@@ -45,7 +45,7 @@ Commit the PDF and the regenerated [public/resume-preview.png](public/resume-pre
 
 ## Update Impact screenshots
 
-Replace the original PNG in `public/`. The build generates WebP versions in `public/optimized/` and never changes the originals. Set the generated widths in [src/utils/impact-image-widths.json](src/utils/impact-image-widths.json), and keep the smallest about 1.5 times the desktop display width so text stays sharp on 1x screens. If you change the first Bluefors screenshot or its widths, update the preload in `index.html` too; a unit test checks that they match.
+Replace the original PNG in `public/`. The build converts it to lossless WebP in `public/optimized/` and never changes the original. If the new image has a different width, update it in [scripts/generate-images.js](scripts/generate-images.js) and in the image URL in [src/utils/impact-stories.ts](src/utils/impact-stories.ts). The first Bluefors screenshot is also preloaded in `index.html`.
 
 ## CI/CD
 

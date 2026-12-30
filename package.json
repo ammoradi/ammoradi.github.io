@@ -4,9 +4,9 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "predev": "npm run convert-images-to-webp",
+    "predev": "npm run convert-images",
     "dev": "vite",
-    "prebuild": "npm run convert-images-to-webp",
+    "prebuild": "npm run convert-images",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -14,7 +14,7 @@
     "knip": "knip --treat-config-hints-as-errors --treat-tag-hints-as-errors",
     "test:ui": "playwright test e2e/ui",
     "test:ui:all": "playwright test",
-    "convert-images-to-webp": "node scripts/convert-images-to-webp.js"
+    "convert-images": "node scripts/convert-images.js"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",

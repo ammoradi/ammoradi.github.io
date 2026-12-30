@@ -430,7 +430,15 @@ describe("portfolio", () => {
     expect(document.querySelector("#main-content")).toBeInTheDocument();
   });
 
-  it("measures progress across the full document", () => {
+  it("leaves progress to CSS when scroll timelines are supported", () => {
+    vi.stubGlobal("CSS", { supports: () => true });
+    render(<App />);
+    fireEvent.scroll(window);
+    expect(document.querySelector<HTMLElement>(".page-progress span")?.style.transform).toBe("");
+  });
+
+  it("measures progress across the full document without scroll timelines", () => {
+    vi.stubGlobal("CSS", { supports: () => false });
     render(<App />);
     Object.defineProperty(document.documentElement, "scrollHeight", {
       configurable: true,

@@ -1,9 +1,10 @@
+import { memo } from "react";
 import type { CSSProperties } from "react";
 import { skillLanes, softSkills } from "../../utils/skill-lanes";
 import { SectionHeading } from "../SectionHeading/SectionHeading";
 import { TechnologySet } from "../TechnologySet/TechnologySet";
 
-export function SkillsSection() {
+export const SkillsSection = memo(function SkillsSection() {
   return (
     <section
       className="skills section"
@@ -68,4 +69,6 @@ export function SkillsSection() {
       </div>
     </section>
   );
-}
+});
+
+SkillsSection.displayName = "SkillsSection";

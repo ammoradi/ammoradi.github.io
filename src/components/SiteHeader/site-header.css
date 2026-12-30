@@ -32,6 +32,18 @@
   will-change: transform;
 }
 
+@supports (animation-timeline: scroll(root)) {
+  .page-progress span {
+    animation: page-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes page-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .brand,
 .header-links,
 .header-icon {

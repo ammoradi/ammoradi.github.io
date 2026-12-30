@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useMobileLayout } from "../../hooks/use-mobile-layout";
 import { Cylinder, Download, FileText } from "lucide-react";
 import { SectionHeading } from "../SectionHeading/SectionHeading";
@@ -9,7 +9,7 @@ const resumeModifiedDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Helsinki",
 }).format(new Date(__RESUME_MODIFIED_AT__));
 
-export function ResumeSection() {
+export const ResumeSection = memo(function ResumeSection() {
   const isMobile = useMobileLayout();
   const [selectedView, setView] = useState<"cylinder" | "pdf">();
   const view = selectedView ?? (isMobile ? "pdf" : "cylinder");
@@ -122,4 +122,6 @@ export function ResumeSection() {
       </article>
     </section>
   );
-}
+});
+
+ResumeSection.displayName = "ResumeSection";

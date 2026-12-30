@@ -282,7 +282,7 @@ describe("portfolio", () => {
     expect(document.querySelector(".portrait-panel")).not.toBeInTheDocument();
     expect(document.querySelector(".brand-avatar img")).toHaveAttribute(
       "src",
-      "/portrait.png",
+      "/optimized/portrait-280.webp",
     );
     expect(
       screen.queryByRole("button", { name: "Next impact" }),

@@ -24,33 +24,42 @@ export function ImpactGallery({
 
   const images = useMemo(
     () =>
-      story.images?.map((image, index) => (
-        <figure
-          className={`impact-image-card${image.presentation ? ` impact-image-card--${image.presentation}` : ""}${index === activeImage ? " is-active" : ""}`}
-          key={image.name}
-        >
-          <a
-            className="impact-image-link"
-            href={story.productUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Visit ${story.company}: ${image.caption}`}
+      story.images?.map((image, index) => {
+        const { src, srcSet, sizes } = getImpactImageSources(image, story.galleryFormat);
+        // The first story is visible on load. Download its front image before the ones behind it.
+        let fetchPriority: "high" | "low" | undefined;
+        if (emphasizeControl) fetchPriority = index === 0 ? "high" : "low";
+
+        return (
+          <figure
+            className={`impact-image-card${image.presentation ? ` impact-image-card--${image.presentation}` : ""}${index === activeImage ? " is-active" : ""}`}
+            key={image.name}
           >
-            <img
-              {...getImpactImageSources(image, story.galleryFormat)}
-              alt={image.alt}
-              loading={emphasizeControl ? "eager" : "lazy"}
-              fetchPriority={emphasizeControl ? (index === 0 ? "high" : "low") : undefined}
-            />
-            <figcaption>
-              <small>
-                © {story.company} / Product imagery: {story.company}
-              </small>
-              <span>{image.caption}</span>
-            </figcaption>
-          </a>
-        </figure>
-      )),
+            <a
+              className="impact-image-link"
+              href={story.productUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Visit ${story.company}: ${image.caption}`}
+            >
+              <img
+                src={src}
+                srcSet={srcSet}
+                sizes={sizes}
+                alt={image.alt}
+                loading={emphasizeControl ? "eager" : "lazy"}
+                fetchPriority={fetchPriority}
+              />
+              <figcaption>
+                <small>
+                  © {story.company} / Product imagery: {story.company}
+                </small>
+                <span>{image.caption}</span>
+              </figcaption>
+            </a>
+          </figure>
+        );
+      }),
     [story, activeImage, emphasizeControl],
   );
 

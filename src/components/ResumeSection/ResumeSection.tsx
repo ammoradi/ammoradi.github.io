@@ -76,13 +76,9 @@ export const ResumeSection = memo(function ResumeSection() {
           </a>
         </div>
           <svg width="0" height="0" aria-hidden="true" className="resume-color-filter">
-            {["resume-accent", "resume-accent-dark", "resume-cylinder", "resume-cylinder-paper", "resume-cylinder-paper-light"].map((id) => (
+            {["resume-accent", "resume-cylinder", "resume-cylinder-paper", "resume-cylinder-paper-light"].map((id) => (
               <filter key={id} id={id} colorInterpolationFilters="sRGB">
-                <feColorMatrix in="SourceGraphic" type="matrix" values={
-                  id.endsWith("-dark")
-                    ? "0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  2 0 -2 0 0"
-                    : "0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  -2 0 2 0 0"
-                } result="accent-mask" />
+                <feColorMatrix in="SourceGraphic" type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  -2 0 2 0 0" result="accent-mask" />
                 <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="text" />
                 <feFlood floodColor={id.startsWith("resume-cylinder") ? "#166a68" : "var(--secondary)"} />
                 <feComposite in2="accent-mask" operator="in" />

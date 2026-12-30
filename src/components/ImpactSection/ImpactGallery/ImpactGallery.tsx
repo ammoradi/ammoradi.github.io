@@ -58,8 +58,6 @@ export function ImpactGallery({
       <button
         className={`gallery-playback${hintVisible || !playing ? " is-prominent" : ""}`}
         type="button"
-        aria-label={`${playing ? "Pause" : "Play"} automatic screenshot rotation`}
-        aria-pressed={!playing}
         onClick={() => setPlaying((current) => !current)}
       >
         {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}

@@ -2,6 +2,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type RefObject,
@@ -29,6 +31,33 @@ function createStoryStore() {
 
 export const ImpactContext = createContext<ReturnType<typeof createStoryStore> | null>(null);
 
+function getScrollRange(hero: HTMLElement) {
+  return Math.max(1, hero.offsetHeight - window.innerHeight);
+}
+
+export function useImpactNavigation(count: number) {
+  const heroRef = useRef<HTMLElement>(null);
+  const navigationRef = useRef(0);
+
+  function advance() {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const current = navigationRef.current;
+    if (current >= count - 1) {
+      document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const next = current + 1;
+    navigationRef.current = next;
+    window.scrollTo({
+      top: hero.offsetTop + getScrollRange(hero) * ((next + 0.05) / count),
+      behavior: "smooth",
+    });
+  }
+
+  return { heroRef, navigationRef, advance };
+}
+
 export function useImpactScroll(
   heroRef: RefObject<HTMLElement | null>,
   navigationRef: RefObject<number>,
@@ -40,8 +69,7 @@ export function useImpactScroll(
     function update() {
       const hero = heroRef.current;
       if (!hero) return;
-      const range = Math.max(1, hero.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, (window.scrollY - hero.offsetTop) / range);
+      const progress = Math.max(0, (window.scrollY - hero.offsetTop) / getScrollRange(hero));
       const index = Math.min(count - 1, Math.floor(progress * count));
       navigationRef.current = index;
       store.select(index);
@@ -59,10 +87,34 @@ export function useImpactScroll(
   return store;
 }
 
-export function useIsActiveImpact(index: number) {
+export function useImpactSlide(index: number) {
   const store = useContext(ImpactContext);
   if (!store) throw new Error("ImpactSlide requires an ImpactProvider");
-  return useSyncExternalStore(store.subscribe, () => store.isActive(index));
+  const active = useSyncExternalStore(store.subscribe, () => store.isActive(index));
+  const articleRef = useRef<HTMLElement>(null);
+
+  // Keep the existing heading anchor on the visible story only.
+  useLayoutEffect(() => {
+    if (!active) return;
+    const heading = articleRef.current?.querySelector("h1");
+    if (!heading) return;
+    heading.id = "hero-title";
+    return () => heading.removeAttribute("id");
+  }, [active]);
+
+  return { active, articleRef };
+}
+
+export function usePlaybackHint(emphasized: boolean) {
+  const [visible, setVisible] = useState(emphasized);
+
+  useEffect(() => {
+    if (!emphasized) return;
+    const timeout = window.setTimeout(() => setVisible(false), 8000);
+    return () => window.clearTimeout(timeout);
+  }, [emphasized]);
+
+  return visible;
 }
 
 export function useImpactAutoplay(index: number, imageCount: number, playing: boolean) {

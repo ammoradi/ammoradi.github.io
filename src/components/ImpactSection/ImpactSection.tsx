@@ -1,5 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { memo, useRef } from "react";
+import { memo } from "react";
+import { useImpactNavigation } from "../../hooks/use-impact";
 import { AlphaSenseImpact } from "./AlphaSenseImpact/AlphaSenseImpact";
 import { BlueforsImpact } from "./BlueforsImpact/BlueforsImpact";
 import { BookapoImpact } from "./BookapoImpact/BookapoImpact";
@@ -11,25 +12,7 @@ const impacts = [BlueforsImpact, AlphaSenseImpact, BookapoImpact];
 const impactCount = impacts.length;
 
 export const ImpactSection = memo(function ImpactSection({ isMobile }: { isMobile: boolean }) {
-  const heroRef = useRef<HTMLElement>(null);
-  const impactNavigationRef = useRef(0);
-
-  const advance = () => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    const current = impactNavigationRef.current;
-    if (current >= impactCount - 1)
-      return document
-        .getElementById("skills")
-        ?.scrollIntoView({ behavior: "smooth" });
-    const range = Math.max(1, hero.offsetHeight - window.innerHeight);
-    const next = current + 1;
-    impactNavigationRef.current = next;
-    window.scrollTo({
-      top: hero.offsetTop + range * ((next + 0.05) / impactCount),
-      behavior: "smooth",
-    });
-  };
+  const { heroRef, navigationRef, advance } = useImpactNavigation(impactCount);
 
   return (
     <section
@@ -57,7 +40,7 @@ export const ImpactSection = memo(function ImpactSection({ isMobile }: { isMobil
           <div className="impact-stage" aria-live="polite">
             <ImpactProvider
               heroRef={heroRef}
-              navigationRef={impactNavigationRef}
+              navigationRef={navigationRef}
               count={impactCount}
             >
               {impacts.map((Impact, index) => (

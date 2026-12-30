@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { useMobileMenu } from "../../hooks/use-mobile-menu";
 import { usePageProgress } from "../../hooks/use-page-progress";
 import { NavigationLinks } from "../NavigationLinks/NavigationLinks";
 import type { ThemePreference } from "../../utils/portfolio-types";
@@ -18,22 +19,7 @@ export const SiteHeader = memo(function SiteHeader({
   onChangeTheme,
 }: Props) {
   const pageProgressRef = usePageProgress();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const menuToggleRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!isMobile) setMenuOpen(false);
-  }, [isMobile]);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const dismiss = (event: PointerEvent) => {
-      if (event.target instanceof Node &&
-          !menuRef.current?.contains(event.target) &&
-          !menuToggleRef.current?.contains(event.target)) setMenuOpen(false);
-    };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, [menuOpen]);
+  const { menuOpen, setMenuOpen, menuRef, menuToggleRef } = useMobileMenu(isMobile);
 
   return (
     <header className="site-header">

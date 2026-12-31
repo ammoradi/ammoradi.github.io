@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ResumeSection } from "./ResumeSection";
 
 describe("résumé views", () => {
@@ -47,5 +47,65 @@ describe("résumé views", () => {
     expect(fireEvent.wheel(surface, { deltaY: 100, cancelable: true })).toBe(true);
     fireEvent.wheel(surface, { deltaY: -100, ctrlKey: true });
     expect(surface).toHaveAttribute("aria-valuenow", "100");
+  });
+});
+
+describe("résumé cylinder loading", () => {
+  let images: { onload?: () => void }[];
+
+  function scrollTo(position: number) {
+    vi.stubGlobal("scrollY", position);
+    fireEvent.scroll(window);
+  }
+
+  beforeEach(() => {
+    images = [];
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(6000);
+    vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockReturnValue(3000);
+    vi.stubGlobal("scrollY", 0);
+    vi.stubGlobal("Image", class {
+      onload?: () => void;
+      set src(_: string) { images.push(this); }
+    });
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it("waits until the visitor leaves Impact, then loads only once", () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage() {}, getImageData: () => ({ data: [] }), putImageData() {},
+    } as never);
+    render(<ResumeSection />);
+    scrollTo(2000);
+    expect(images).toHaveLength(0);
+    scrollTo(3000);
+    expect(images).toHaveLength(1);
+    act(() => images[0].onload?.());
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    scrollTo(0);
+    scrollTo(3000);
+    fireEvent.click(screen.getByRole("tab", { name: "PDF preview" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Cyrus Cylinder" }));
+    expect(images).toHaveLength(1);
+  });
+
+  it("loads when the page opens at a later section", () => {
+    vi.stubGlobal("scrollY", 3000);
+    render(<ResumeSection />);
+    expect(images).toHaveLength(1);
+  });
+
+  it("on mobile, loads only when the cylinder tab is opened", () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    render(<ResumeSection />);
+    scrollTo(3000);
+    expect(images).toHaveLength(0);
+    fireEvent.click(screen.getByRole("tab", { name: "Cyrus Cylinder" }));
+    expect(images).toHaveLength(1);
   });
 });

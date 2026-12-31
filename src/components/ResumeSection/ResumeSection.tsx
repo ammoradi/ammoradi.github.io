@@ -95,7 +95,7 @@ export const ResumeSection = memo(function ResumeSection() {
           </svg>
         <div className="resume-panels">
         <div role="tabpanel" id="resume-panel-cylinder" aria-labelledby="resume-tab-cylinder" hidden={view !== "cylinder"}>
-          <ResumeCylinder />
+          <ResumeCylinder visible={view === "cylinder"} />
         </div>
         <div role="tabpanel" id="resume-panel-pdf" aria-labelledby="resume-tab-pdf" hidden={view !== "pdf"}>
           <div className="cylinder-intro resume-pdf-intro">
@@ -108,7 +108,9 @@ export const ResumeSection = memo(function ResumeSection() {
           aria-label="Scrollable resume preview"
         >
           <img
-            src="/resume-preview.png"
+            src="/optimized/resume-preview-1530.webp"
+            width={1530}
+            height={1980}
             loading="lazy"
             alt="Preview of Amir Mohammad Moradi's resume"
           />

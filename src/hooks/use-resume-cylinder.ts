@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { drawResumeCylinder } from "../utils/draw-resume-cylinder";
+import { getActiveSection, subscribeToActiveSection } from "./use-active-section";
 
-export function useResumeCylinder() {
+export function useResumeCylinder(visible: boolean) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const textureRef = useRef<HTMLCanvasElement | null>(null);
@@ -16,6 +17,7 @@ export function useResumeCylinder() {
   }
 
   useEffect(() => {
+    if (!visible || textureRef.current) return;
     const texture = new Image();
     texture.onload = () => {
       const image = document.createElement("canvas");
@@ -45,9 +47,16 @@ export function useResumeCylinder() {
       setStatus("ready");
     };
     texture.onerror = () => setStatus("error");
-    texture.src = "/resume-preview.png";
-    return () => { texture.onload = null; texture.onerror = null; };
-  }, []);
+    // Wait until the visitor leaves Impact, without re-rendering on section changes.
+    const startLoading = () => {
+      if (getActiveSection() === "top") return;
+      unsubscribe();
+      texture.src = "/optimized/resume-preview-1530.webp";
+    };
+    const unsubscribe = subscribeToActiveSection(startLoading);
+    startLoading();
+    return () => { unsubscribe(); texture.onload = null; texture.onerror = null; };
+  }, [visible]);
 
   useEffect(() => {
     const canvas = canvasRef.current;

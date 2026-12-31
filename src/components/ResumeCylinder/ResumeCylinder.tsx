@@ -3,8 +3,8 @@ import { ArrowDown, ArrowUp, RotateCcw } from "lucide-react";
 import { useResumeCylinder } from "../../hooks/use-resume-cylinder";
 import "./resume-cylinder.css";
 
-export function ResumeCylinder() {
-  const { canvasRef, surfaceRef, progress, moveTo, status } = useResumeCylinder();
+export function ResumeCylinder({ visible }: { visible: boolean }) {
+  const { canvasRef, surfaceRef, progress, moveTo, status } = useResumeCylinder(visible);
   const drag = useRef<{ y: number; progress: number; pointerId: number } | null>(null);
   const percent = Math.round(progress * 100);
 

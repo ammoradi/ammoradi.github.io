@@ -41,7 +41,7 @@ To update the résumé, replace [public/Amir_Mohammad_Moradi_Resume.pdf](public/
 python3 scripts/render-resume-preview.py
 ```
 
-Commit the PDF and the regenerated [public/resume-preview.png](public/resume-preview.png) together.
+Convert the regenerated [public/resume-preview.png](public/resume-preview.png) to a lossless WebP at the same size, saved as [public/optimized/resume-preview-1530.webp](public/optimized/resume-preview-1530.webp), which is the version the site downloads. Commit all three files together.
 
 ## CI/CD
 
